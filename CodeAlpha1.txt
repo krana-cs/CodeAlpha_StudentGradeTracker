@@ -1,0 +1,27 @@
+package GradeTracker;
+import java.util.*;
+
+public class GradeTracker {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        ArrayList<Double> grades = new ArrayList<>();
+        System.out.println("Enter grades (type -1 to finish):");
+
+        while (true) {
+            double g = sc.nextDouble();
+            if (g == -1) break;
+            grades.add(g);
+        }
+
+        if (!grades.isEmpty()) {
+            double sum = 0, high = grades.get(0), low = grades.get(0);
+            for (double g : grades) {
+                sum += g;
+                if (g > high) high = g;
+                if (g < low) low = g;
+            }
+            System.out.printf("Average: %.2f | High: %.1f | Low: %.1f\n", (sum/grades.size()), high, low);
+        }
+        sc.close();
+    }
+}
